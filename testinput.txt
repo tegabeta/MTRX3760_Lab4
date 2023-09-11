@@ -1,17 +1,19 @@
-# Components
+## Test Input 1
+
+# Initialise Components
 component xor myXor0
 component and myAnd0
 component and myAnd1
 
 
-# Wires
+# Initialise Wires
 wire inWireA
 wire inWireB
 wire inWireC
 wire inWireD
 
 
-# Conections
+# Connect Wires
 wireOutput inWireA myXor0 0
 wireOutput inWireA myAnd1 0
 
@@ -24,7 +26,7 @@ wireInput myXor0 inWireD
 wireOutput inWireD myAnd0 0
 
 
-# Tester Connections
+# Connect Tester
 testerOutput myAnd0
 testerOutput myAnd1
 testerInput inWireA

@@ -58,13 +58,19 @@ void CTester::ConvertInputFile()
         std::string Command;
         iss >> Command;
 
-        std::cout << "Processing input token: " << Request << std::endl;
+        // std::cout << "Processing input token: " << Request << std::endl;
     
         // Comment line
-        if( Request[0] == '#' )
+        if( Request[0] == '#' && Request[1] == '#')
         {
             // Print commented line to terminal
-            std::cout << Request << std::endl;
+            std::cout << "~~~" << Request << " ##~~~" << std::endl;
+        }
+        // Comment line
+        else if( Request[0] == '#' )
+        {
+            // Print commented line to terminal
+            std::cout << "~" << Request << std::endl;
         }
         // Component line
         else if( Command == "component" )
@@ -73,7 +79,7 @@ void CTester::ConvertInputFile()
             std::string GateName;
             iss >> GateType >> GateName;
 
-            std::cout << "Adding gate of type " << GateType << " named " << GateName << std::endl;
+            // std::cout << "Adding gate of type " << GateType << " named " << GateName << std::endl;
             mpCircuit -> AddComponent( GateType, GateName );
 
         }
@@ -84,7 +90,7 @@ void CTester::ConvertInputFile()
             iss >> WireName;
 
             // TODO: implement wire command
-            std::cout << "Adding wire named " << WireName << std::endl;
+            // std::cout << "Adding wire named " << WireName << std::endl;
             mpCircuit -> AddWire( WireName );
         
         }
@@ -97,8 +103,10 @@ void CTester::ConvertInputFile()
             iss >> GateName >> WireName;
 
             // TODO: implement wire command
+            /*
             std::cout << "Connecting output of " << GateName 
             << " to input of " << WireName << std::endl;
+            */
 
             mpCircuit -> ConnectWireInput( GateName, WireName );
         
@@ -112,9 +120,11 @@ void CTester::ConvertInputFile()
             iss >> WireName >> GateName >> InputIndex;
 
             // TODO: implement wire command
+            /*
             std::cout << "Connecting " << WireName 
             << " to drive input " << InputIndex 
             << " of " << GateName << std::endl;
+            */
 
             mpCircuit -> ConnectWireOutput( WireName, GateName, InputIndex );
         
@@ -125,8 +135,11 @@ void CTester::ConvertInputFile()
             std::string WireName;
             iss >> WireName;
 
+            /*
             std::cout << "Setting " << WireName 
             << " as tester input " <<  std::endl;
+            */
+
             mWiresToDrive.push_back(WireName);
         }
         // Conenct output for tester to observe line
@@ -135,8 +148,11 @@ void CTester::ConvertInputFile()
             std::string GateName;
             iss >> GateName;
 
+            /*
             std::cout << "Setting " << GateName 
             << " as tester output " <<  std::endl;
+            */
+            
             mComponentsToObserve.push_back(GateName);
         } 
         // End line
@@ -146,9 +162,11 @@ void CTester::ConvertInputFile()
         }
         // Unrecohnised line
         else
-        {
+        {   
+            /*
             std::cout << "Unrecognised command " << Request << std::endl;
             std::cout << "Continuing to next line" << std::endl;
+            */
         }
     }
 }

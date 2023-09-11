@@ -10,17 +10,13 @@ CXor::CXor()
 
 void CXor::ComputeOutput()
 {
-    std::cout << "[ComputeOutput]: Computing " << mComponentName << std::endl;
+    // std::cout << "[ComputeOutput]: Computing " << mComponentName << std::endl;
     // Assumes output is a LOGIC_HIGH 
     if (mInputs.size() < mNumInputs)
     {
     }
     else
     {
-        std::cout << "Hello" << std::endl;
-        std::cout << mInputNames.size() << std::endl;
-        std::cout << mInputNames[0] << std::endl;
-        std::cout << mInputNames[1] << std::endl;
 
         eLogicLevel NewVal = LOGIC_HIGH;
         // Checks if either input is undefined; sets output LOGIC_UNDEFINED 

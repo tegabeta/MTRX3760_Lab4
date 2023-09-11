@@ -78,7 +78,7 @@ void CCircuit::ConnectWireOutput( std::string aWire, std::string aComponent, std
         if (mpComponents.find(aComponent) != mpComponents.end())
         {
             mpWires[aWire]->AddOutputConnection( mpComponents[aComponent], inputPosition);
-            
+
         }
     }
 }
@@ -113,6 +113,8 @@ void CCircuit::ConnectToTester( std::vector<std::string> aComponents, std::vecto
 
 void CCircuit::ComputeOutput()
 {
+    std::cout << "~~~# .txt output #~~~" << std::endl;
+
     // Truth Table Scaffold
     // Print wire names tester class will drive
     for (int i=0; i < mWiresToDrive.size(); ++i)
@@ -136,6 +138,7 @@ void CCircuit::ComputeOutput()
     do
     {   
         // Check wires are appropriately set
+        /*
         std::cout << "[ComputeOutput]: Checking all wires..." << std::endl;
         for (int i = 0; i < mpWires.size(); ++i)
         {
@@ -154,23 +157,19 @@ void CCircuit::ComputeOutput()
                 }
             }
         }
+        */
 
         // Drive tester input wires
-        std::cout << "[ComputeOutput]: Driving tester inputs..." << std::endl;
+        // std::cout << "[ComputeOutput]: Driving tester inputs..." << std::endl;
         for (int i = 0; i < mWiresToDrive.size(); ++i)
         {
             mpWires[mWiresToDrive[i]] -> DriveLevel(inputLevels[i]);
-            std::cout << mWiresToDrive[i] << ": driven to " << inputLevels[i] << std::endl;
+            std::cout << inputLevels[i] << " ";
+            // std::cout << mWiresToDrive[i] << ": driven to " << inputLevels[i] << std::endl;
         }
-        // std::cout << ": ";
-
-        // std::cout << std::endl;
-        // std::cout << "here now" << std::endl;
-        // std::cout << mComponentsToNotObserve.size();
-        // std::cout << ": ";
 
         // Drive intermediary gate inputs 
-        std::cout << "[ComputeOutput]: Driving intermediary inputs..." << std::endl;
+        // std::cout << "[ComputeOutput]: Driving intermediary inputs..." << std::endl;
         for (int i = 0; i < mComponentsToNotObserve.size(); ++i)
         {
             // Get output of gate unobserved by tester
@@ -207,17 +206,19 @@ void CCircuit::ComputeOutput()
             }
         }
 
-        // std::cout << ": ";
-        std::cout << "Driving final outputs..." << std::endl;
+        std::cout << ": ";
+        // std::cout << "Driving final outputs..." << std::endl;
         for (int i = 0; i < mComponentsToObserve.size(); ++i)
         {   
+            /*
             std::cout << "FinalComponent: " << mComponentsToObserve[i]
             << ": 0: " << mpComponents[mComponentsToObserve[i]]->mInputs[mWiresToDrive[0]]
             << ", 1: " << mpComponents[mComponentsToObserve[i]]->mInputs[mWiresToDrive[1]]
             << "; results in" << mpComponents[mComponentsToObserve[i]]->GetOutputState() << std::endl;
+            */
             
             eLogicLevel FinalOutput = mpComponents[mComponentsToObserve[i]]->GetOutputState();
-            // std::cout << FinalOutput << " ";
+            std::cout << FinalOutput << " ";
         }
         std::cout << std::endl;
     }

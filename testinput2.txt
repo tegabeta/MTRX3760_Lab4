@@ -1,23 +1,26 @@
-# Components
-component xor myGate
-component xor myGate1
+## Half Adder
 
-# Wires
+# Initialise Components
+component xor SUM
+component and CARRY
+
+
+# Initialise Wires
 wire inWireA
 wire inWireB
-wire inWireC
-wire inWireD
 
-# Conections
-wireOutput inWireA myGate 0
-wireOutput inWireB myGate 1
 
-wireIntput myGate inWireC
-wireOutput inWireC myGate1 0
-wireOutput inWireC myGate1 1
+# Connect Wires
+wireOutput inWireA SUM 0
+wireOutput inWireA CARRY 0
 
-# Tester Connections
-testerOutput myGate
+wireOutput inWireB SUM 1
+wireOutput inWireB CARRY 1
+
+
+# Connect Tester
+testerOutput SUM
+testerOutput CARRY
 testerInput inWireA
 testerInput inWireB
 

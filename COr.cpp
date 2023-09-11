@@ -10,7 +10,7 @@ COr::COr()
 
 void COr::ComputeOutput()
 {
-    std::cout << "[ComputeOutput]: Computing " << mComponentName << std::endl;
+    // std::cout << "[ComputeOutput]: Computing " << mComponentName << std::endl;
     if (mInputs.size() < mNumInputs)
     {
     }
