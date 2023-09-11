@@ -165,7 +165,7 @@ void CCircuit::ComputeOutput()
         {
             mpWires[mWiresToDrive[i]] -> DriveLevel(inputLevels[i]);
             std::cout << inputLevels[i] << " ";
-            // std::cout << mWiresToDrive[i] << ": driven to " << inputLevels[i] << std::endl;
+            std::cout << mWiresToDrive[i] << ": driven to " << inputLevels[i] << std::endl;
         }
 
         // Drive intermediary gate inputs 
