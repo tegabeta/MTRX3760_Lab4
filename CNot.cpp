@@ -5,27 +5,34 @@
 //---CNot Implementation------------------------------------------------------
 CNot::CNot()
 {
-  mNumInputs = 1;
+    mNumInputs = 1;
 }
 
 void CNot::ComputeOutput()
 {
-  // Assumes output is a LOGIC_UNDEFINED 
-  eLogicLevel NewVal = LOGIC_UNDEFINED;
+    std::cout << "[ComputeOutput]: Computing " << mComponentName << std::endl;
+    if (mInputs.size() < mNumInputs)
+    {
+    }
+    else
+    {
+        // Assumes output is a LOGIC_UNDEFINED 
+        eLogicLevel NewVal = LOGIC_UNDEFINED;
 
-  // Checks if input is low; sets output LOGIC_HIGH 
-  if( mInputs[mInputNames[0]] == LOGIC_LOW)
-  {
-      NewVal = LOGIC_HIGH;
-  }
-  
-  // Checks if input is high; sets output LOGIC_LOW 
-  else if ( mInputs[mInputNames[0]] == LOGIC_HIGH)
-  {
-      NewVal = LOGIC_LOW;
-  }
+        // Checks if input is low; sets output LOGIC_HIGH 
+        if( mInputs[mInputNames[0]] == LOGIC_LOW)
+        {
+            NewVal = LOGIC_HIGH;
+        }
+        
+        // Checks if input is high; sets output LOGIC_LOW 
+        else if ( mInputs[mInputNames[0]] == LOGIC_HIGH)
+        {
+            NewVal = LOGIC_LOW;
+        }
 
-  mOutputValue = NewVal;
+        mOutputValue = NewVal;
+    }
 }
 CNot::~CNot()
 {

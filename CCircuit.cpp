@@ -42,6 +42,7 @@ void CCircuit::AddComponent( std::string aComponentType, std::string aComponentN
         pComponent = new CNot();
     }
 
+    pComponent->mComponentName = aComponentName;
     mpComponents[aComponentName] = pComponent;
     ++mNumComponents;
 }
@@ -52,7 +53,6 @@ void CCircuit::AddWire( std::string aWireName )
     pWire = new CWire();
 
     pWire->mWireName = aWireName;
-
     mpWires[aWireName] = pWire;
     ++mNumWires;
 }
@@ -78,6 +78,7 @@ void CCircuit::ConnectWireOutput( std::string aWire, std::string aComponent, std
         if (mpComponents.find(aComponent) != mpComponents.end())
         {
             mpWires[aWire]->AddOutputConnection( mpComponents[aComponent], inputPosition);
+            
         }
     }
 }

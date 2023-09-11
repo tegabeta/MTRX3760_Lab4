@@ -25,6 +25,7 @@ class CComponent
     
     std::map<std::string, eLogicLevel > mInputs;
     std::vector<std::string> mInputNames;
+    std::string mComponentName;
     
   protected:
     virtual void ComputeOutput() = 0;

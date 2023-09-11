@@ -31,16 +31,12 @@ void CComponent::ConnectOutput( CWire* apOutputConnection)
 //---
 void CComponent::DriveInput( std::string aWireName, eLogicLevel aNewLevel )
 {
-    std::cout << "[DriveInput]: Looking... "<< std::endl;
-    std::cout << aWireName << ", " << aNewLevel << std::endl;
+
     if (mInputs.find(aWireName) != mInputs.end())
     {
-        std::cout << "Here now! "<< std::endl;
         mInputs[aWireName] = aNewLevel;
     }
-    std::cout << "Here now... "<< std::endl;
-    std::cout << aWireName << std::endl;
-    std::cout << mInputs[aWireName] << std::endl;
+    mInputs[aWireName] = aNewLevel;
     ComputeOutput();
 }
 //---

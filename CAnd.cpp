@@ -11,23 +11,29 @@ CAnd::CAnd()
 }
 void CAnd::ComputeOutput()
 {
-    // Assumes output is a LOGIC_LOW 
-    eLogicLevel NewVal = LOGIC_LOW;
-
-    // Checks if either input is undefined; sets output LOGIC_UNDEFINED 
-    if( mInputs[mInputNames[0]] == LOGIC_UNDEFINED || mInputs[mInputNames[1]] == LOGIC_UNDEFINED )
+    std::cout << "[ComputeOutput]: Computing " << mComponentName << std::endl;
+    if (mInputs.size() < mNumInputs)
     {
-        NewVal = LOGIC_UNDEFINED;
     }
-
-    // Checks if inputs are both high; sets output LOGIC_HIGH 
-    else if( mInputs[mInputNames[0]] == LOGIC_HIGH && mInputs[mInputNames[1]] == LOGIC_HIGH )
+    else
     {
-        NewVal = LOGIC_HIGH;
-    }
+        // Assumes output is a LOGIC_LOW 
+        eLogicLevel NewVal = LOGIC_LOW;
 
-    mOutputValue = NewVal;
-    
+        // Checks if either input is undefined; sets output LOGIC_UNDEFINED 
+        if( mInputs[mInputNames[0]] == LOGIC_UNDEFINED || mInputs[mInputNames[1]] == LOGIC_UNDEFINED )
+        {
+            NewVal = LOGIC_UNDEFINED;
+        }
+
+        // Checks if inputs are both high; sets output LOGIC_HIGH 
+        else if( mInputs[mInputNames[0]] == LOGIC_HIGH && mInputs[mInputNames[1]] == LOGIC_HIGH )
+        {
+            NewVal = LOGIC_HIGH;
+        }
+
+        mOutputValue = NewVal;
+    }
 }
 CAnd::~CAnd()
 {
