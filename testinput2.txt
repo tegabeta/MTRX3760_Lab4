@@ -1,0 +1,24 @@
+# Components
+component xor myGate
+component xor myGate1
+
+# Wires
+wire inWireA
+wire inWireB
+wire inWireC
+wire inWireD
+
+# Conections
+wireOutput inWireA myGate 0
+wireOutput inWireB myGate 1
+
+wireIntput myGate inWireC
+wireOutput inWireC myGate1 0
+wireOutput inWireC myGate1 1
+
+# Tester Connections
+testerOutput myGate
+testerInput inWireA
+testerInput inWireB
+
+end

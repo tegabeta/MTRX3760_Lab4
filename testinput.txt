@@ -1,0 +1,34 @@
+# Components
+component xor myXor0
+component and myAnd0
+component and myAnd1
+
+
+# Wires
+wire inWireA
+wire inWireB
+wire inWireC
+wire inWireD
+
+
+# Conections
+wireOutput inWireA myXor0 0
+wireOutput inWireA myAnd1 0
+
+wireOutput inWireB myXor0 1
+wireOutput inWireB myAnd1 1
+
+wireOutput inWireC myAnd0 1
+
+wireInput myXor0 inWireD 
+wireOutput inWireD myAnd0 0
+
+
+# Tester Connections
+testerOutput myAnd0
+testerOutput myAnd1
+testerInput inWireA
+testerInput inWireB
+testerInput inWireC
+
+end
