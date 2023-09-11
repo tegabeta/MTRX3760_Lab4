@@ -19,6 +19,7 @@ class CComponent
     void ConnectInput( std::string aComponent, eLogicLevel aLevel );
     void ConnectOutput( CWire* apOutputConnection );
     void DriveInput( std::string aWireName, eLogicLevel aNewLevel );
+    
     eLogicLevel GetOutputState();
     std::vector< CWire* > GetOutputConnections();
     
