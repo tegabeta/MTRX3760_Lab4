@@ -7,10 +7,9 @@ CNot::CNot()
 {
     mNumInputs = 1;
 }
-
 void CNot::ComputeOutput()
 {
-    // std::cout << "[ComputeOutput]: Computing " << mComponentName << std::endl;
+    // Ensure all inputs have been initialised
     if (mInputs.size() < mNumInputs)
     {
     }

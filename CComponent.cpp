@@ -31,11 +31,6 @@ void CComponent::ConnectOutput( CWire* apOutputConnection)
 //---
 void CComponent::DriveInput( std::string aWireName, eLogicLevel aNewLevel )
 {
-
-    if (mInputs.find(aWireName) != mInputs.end())
-    {
-        mInputs[aWireName] = aNewLevel;
-    }
     mInputs[aWireName] = aNewLevel;
     ComputeOutput();
 }
@@ -51,5 +46,4 @@ std::vector< CWire* > CComponent::GetOutputConnections()
 //---
 CComponent::~CComponent()
 {
-
 }

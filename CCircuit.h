@@ -14,14 +14,19 @@ class CCircuit: public CComponent
     CCircuit();
     ~CCircuit();
     
-    void SetName(std::string aWireName);
+    // Adds a component to the circuit
     void AddComponent( std::string aComponentType, std::string aComponentName );
+    // Adds a wire to the circuit
     void AddWire( std::string aWireName );
 
+    // Connects a component output to drive a wire 
     void ConnectWireInput( std::string aComponent, std::string aWire);
+    // Connects a wire to drive a component
     void ConnectWireOutput( std::string aWire, std::string aComponent, std::string aInputIndex  );
     
+    // Connect tester components and wires to circuit 
     void ConnectToTester( std::vector<std::string> aComponents, std::vector<std::string> aWires);
+    // Compute and print terminal output for all circuit inputs
     void ComputeOutput();
     bool NextCombination(std::vector<eLogicLevel>& inputLevels);
 

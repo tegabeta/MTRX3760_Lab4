@@ -7,10 +7,9 @@ COr::COr()
 {
     mNumInputs = 2;
 }
-
 void COr::ComputeOutput()
 {
-    // std::cout << "[ComputeOutput]: Computing " << mComponentName << std::endl;
+    // Ensure all inputs have been initialised
     if (mInputs.size() < mNumInputs)
     {
     }

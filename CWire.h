@@ -20,9 +20,10 @@ class CWire
     void AddOutputConnection( CComponent* apComponentToDrive, int aComponentInputToDrive );
     
     // DriveLevel drives the wire's value, so that each of its connected outputs
-    // get set to the corresponding level
+    // Get set to the corresponding level
     void DriveLevel( eLogicLevel aNewLevel );
 
+    // Returns mpComponentsToDrive
     std::vector< CComponent* > GetComponentsToDrive();
     std::string mWireName;
 

@@ -15,12 +15,14 @@ class CTester
     CTester( CCircuit* apCircuit );
     ~CTester();
 
+    // Test circuit given a input '.txt'
     void TestCircuit( int argc, char* argv[] );
 
   private:
+    // Assign input '.txt' to mInputCommand
     void ReadInputFile( int argc, char* argv[] );
+    // Convert mInputCommand to appropriate circuit components and wires 
     void ConvertInputFile();
-    void TerminalOutput();
 
     CCircuit* mpCircuit;
 

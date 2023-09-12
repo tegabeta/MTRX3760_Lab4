@@ -7,17 +7,16 @@ CXor::CXor()
 {
   mNumInputs = 2;
 }
-
 void CXor::ComputeOutput()
 {
-    // std::cout << "[ComputeOutput]: Computing " << mComponentName << std::endl;
-    // Assumes output is a LOGIC_HIGH 
+    // Ensure all inputs have been initialised
     if (mInputs.size() < mNumInputs)
     {
     }
     else
     {
 
+        // Assumes output is a LOGIC_HIGH 
         eLogicLevel NewVal = LOGIC_HIGH;
         // Checks if either input is undefined; sets output LOGIC_UNDEFINED 
         if( mInputs[mInputNames[0]] == LOGIC_UNDEFINED || mInputs[mInputNames[1]] == LOGIC_UNDEFINED )

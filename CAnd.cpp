@@ -11,6 +11,7 @@ CAnd::CAnd()
 }
 void CAnd::ComputeOutput()
 {
+    // Ensure all inputs have been initialised
     if (mInputs.size() < mNumInputs)
     {
     }
