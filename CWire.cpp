@@ -27,10 +27,12 @@ void CWire::AddOutputConnection( CComponent* apComponentToDrive, int aComponentI
 //---
 void CWire::DriveLevel( eLogicLevel aNewLevel )
 {
+  // std::cout << mpComponentsToDrive.size() << std::endl;
   for( int i=0; i<mpComponentsToDrive.size(); ++i )
   {
     if( mpComponentsToDrive[i] != NULL )
     {
+      // std::cout << mWireName << ", " << aNewLevel << std::endl; 
       mpComponentsToDrive[i]->DriveInput( mWireName, aNewLevel );
     }
   }

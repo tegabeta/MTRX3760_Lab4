@@ -27,13 +27,17 @@ wireOutput inWireA And0 0
 wireOutput inWireB Xor0 1
 wireOutput inWireB And0 1
 
-wireOutput inWireC SUM 1
-wireOutput inWireC And1 1
+wireOutput inWireCin SUM 1
+wireOutput inWireCin And1 1
 
+wireInput Xor0 Xor0Output
 wireOutput Xor0Output SUM 0
 wireOutput Xor0Output And1 0
 
+wireInput And0 And0Output
 wireOutput And0Output CARRY 0
+
+wireInput And1 And1Output
 wireOutput And1Output CARRY 1
 
 

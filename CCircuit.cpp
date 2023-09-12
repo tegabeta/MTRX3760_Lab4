@@ -135,78 +135,82 @@ void CCircuit::ComputeOutput()
     //  initialise eLogicLevel array for itteration of inputs
     std::vector<eLogicLevel> inputLevels(mWiresToDrive.size(), LOGIC_LOW);
 
+    // std::cout << "~~~# debugging... #~~~" << std::endl;
     do
     {   
-        // Check wires are appropriately set
-        /*
-        std::cout << "[ComputeOutput]: Checking all wires..." << std::endl;
-        for (int i = 0; i < mpWires.size(); ++i)
-        {
-            if (mpWires.find(mWiresToDrive[i]) != mpWires.end())
-            {
-                std::cout << mWiresToDrive[i] << " in mpWires"<< std::endl;
-            }
-            else
-            {   
-                for (int j = 0; j < mWiresToNotDrive.size(); ++j)
-                {
-                    if (mpWires.find(mWiresToNotDrive[j]) != mpWires.end())
-                    {
-                        std::cout << mWiresToNotDrive[j] << " not in mpWires"<< std::endl;
-                    }
-                }
-            }
-        }
-        */
-
         // Drive tester input wires
         // std::cout << "[ComputeOutput]: Driving tester inputs..." << std::endl;
         for (int i = 0; i < mWiresToDrive.size(); ++i)
         {
             mpWires[mWiresToDrive[i]] -> DriveLevel(inputLevels[i]);
             std::cout << inputLevels[i] << " ";
-            std::cout << mWiresToDrive[i] << ": driven to " << inputLevels[i] << std::endl;
+            // std::cout << mWiresToDrive[i] << ": driven to " << inputLevels[i] << std::endl;
         }
+        
+        std::cout << ": ";
 
         // Drive intermediary gate inputs 
-        // std::cout << "[ComputeOutput]: Driving intermediary inputs..." << std::endl;
-        for (int i = 0; i < mComponentsToNotObserve.size(); ++i)
+        // For loop to check every elemnts is not null
+        int CheckAllDriven = 0;
+        while (CheckAllDriven <= mComponentsToNotObserve.size())
         {
-            // Get output of gate unobserved by tester
-            eLogicLevel Output = mpComponents[mComponentsToNotObserve[i]]->GetOutputState();
-            // Get a vector of all wires this unobserved gate output drives
-            std::vector<CWire*> Connections = mpComponents[mComponentsToNotObserve[i]]->GetOutputConnections();
-            
-            // Iterate through this wire vector and drive each input
-            for (int a=0; a < Connections.size(); ++a)
-            {   
-                // Iterate through wires undriven by tester
-                for (int b=0; b < mWiresToNotDrive.size(); ++b)
+            // std::cout << "[CheckAllComponents]:  Looking at " << mComponentsToNotObserve.size() << " components" << std::endl;
+            for (int x=0; x < mComponentsToNotObserve.size(); ++x)
+            {
+                // std::cout << "Component: " << mComponentsToNotObserve[x] << std::endl;
+                eLogicLevel CheckOutput = mpComponents[mComponentsToNotObserve[x]]->GetOutputState();
+                // std::cout << "Checking...: " << CheckOutput << std::endl;
+                if (CheckOutput != LOGIC_UNDEFINED)
                 {
-                    // std::cout << Connections[a] << " " << mpWires[mWiresToNotDrive[b]] << std::endl;
-                    // If the wire is in the undriven array
-                    if ( Connections[a] == mpWires[mWiresToNotDrive[b]])
-                    {        
-                        // Drive wire level to be gate output  
-                        mpWires[mWiresToNotDrive[b]]->DriveLevel(Output);
+                    // std::cout << "valid " << std::endl;
+                }
+                else
+                {
+                    // std::cout << "invalid " << std::endl;
+                    break;
+                }
+            }
+            CheckAllDriven += 1;
 
-                        // NEED TO DRIVEINPUTS FOR THIS GATE NOW
-                        // Drive input for associated wire outputs
-                        
-                        // Create a vector of all inputs wire drives 
-                        std::vector<CComponent*> WireOutputs = mpWires[mWiresToNotDrive[b]]->GetComponentsToDrive();
-                        
-                        // Iterate through WireOutputs and DriveInput accordingly 
-                        for (int x=0; x< WireOutputs.size(); ++x)
-                        {   
-                            mpComponents[mComponentsToNotObserve[i]]->DriveInput( mWiresToNotDrive[b], Output);
+            // std::cout << "[ComputeOutput]: Driving intermediary inputs..." << std::endl;
+            for (int i = 0; i < mComponentsToNotObserve.size(); ++i)
+            {
+                // Get output of gate unobserved by tester
+                eLogicLevel Output = mpComponents[mComponentsToNotObserve[i]]->GetOutputState();
+                // Get a vector of all wires this unobserved gate output drives
+                std::vector<CWire*> Connections = mpComponents[mComponentsToNotObserve[i]]->GetOutputConnections();
+                
+                // Iterate through this wire vector and drive each input
+                for (int a=0; a < Connections.size(); ++a)
+                {   
+                    // Iterate through wires undriven by tester
+                    for (int b=0; b < mWiresToNotDrive.size(); ++b)
+                    {
+                        // If the wire is in the undriven array
+                        if ( Connections[a] == mpWires[mWiresToNotDrive[b]])
+                        {        
+                            // Drive wire level to be gate output  
+                            mpWires[mWiresToNotDrive[b]]->DriveLevel(Output);
+\
+
+                            // NEED TO DRIVEINPUTS FOR THIS GATE NOW
+                            // Drive input for associated wire outputs
+                            
+                            // Create a vector of all inputs wire drives 
+                            std::vector<CComponent*> WireOutputs = mpWires[mWiresToNotDrive[b]]->GetComponentsToDrive();
+
+                            // std::cout << " WireOutputs size... " << WireOutputs.size() << std::endl;
+                            // Iterate through WireOutputs and DriveInput accordingly 
+                            for (int x=0; x< WireOutputs.size(); ++x)
+                            {   
+                                mpComponents[mComponentsToNotObserve[i]]->DriveInput( mWiresToNotDrive[b], Output);
+                            }
                         }
                     }
                 }
             }
-        }
 
-        std::cout << ": ";
+        }
         // std::cout << "Driving final outputs..." << std::endl;
         for (int i = 0; i < mComponentsToObserve.size(); ++i)
         {   
