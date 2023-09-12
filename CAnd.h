@@ -14,7 +14,7 @@ class CAnd: public CComponent
     CAnd();
     ~CAnd();
     
-  protected:
+  private:
     void ComputeOutput();
 
 };

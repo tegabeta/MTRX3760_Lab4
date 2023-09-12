@@ -12,7 +12,7 @@ class COr : public CComponent
     COr();
     ~COr();
     
-  protected:
+  private:
     void ComputeOutput();
 
 };

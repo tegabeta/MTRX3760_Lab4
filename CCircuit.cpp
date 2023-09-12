@@ -198,18 +198,18 @@ void CCircuit::ComputeOutput()
     while (NextCombination(inputLevels));
 }
 
-bool CCircuit::NextCombination(std::vector<eLogicLevel>& inputLevels)
+bool CCircuit::NextCombination(std::vector<eLogicLevel>& aInputLevels)
 {
-    for (size_t i = 0; i < inputLevels.size(); ++i)
+    for (size_t i = 0; i < aInputLevels.size(); ++i)
     {
-        if (inputLevels[i] == LOGIC_LOW)
+        if (aInputLevels[i] == LOGIC_LOW)
         {
-            inputLevels[i] = LOGIC_HIGH;
+            aInputLevels[i] = LOGIC_HIGH;
             return true;
         }
         else
         {
-            inputLevels[i] = LOGIC_LOW;
+            aInputLevels[i] = LOGIC_LOW;
         }
     }
     return false;

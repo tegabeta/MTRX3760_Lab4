@@ -12,7 +12,7 @@ class CNot : public CComponent
     CNot();
     ~CNot();
     
-  protected:
+  private:
     void ComputeOutput();
 
 };

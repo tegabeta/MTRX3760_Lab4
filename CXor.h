@@ -12,7 +12,7 @@ class CXor : public CComponent
     CXor();
     ~CXor();
     
-  protected:
+  private:
     void ComputeOutput();
 
 };

@@ -28,7 +28,7 @@ class CCircuit: public CComponent
     void ConnectToTester( std::vector<std::string> aComponents, std::vector<std::string> aWires);
     // Compute and print terminal output for all circuit inputs
     void ComputeOutput();
-    bool NextCombination(std::vector<eLogicLevel>& inputLevels);
+    bool NextCombination(std::vector<eLogicLevel>& aInputLevels);
 
   protected:
     int mNumComponents;
